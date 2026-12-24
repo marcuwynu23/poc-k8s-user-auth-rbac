@@ -177,7 +177,7 @@ kubectl create namespace production
 
 Create a Developer Role
 
-Create `k8s/developers/developer-role.yaml`:
+Create `manifests/developers/developer-role.yaml`:
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -209,18 +209,18 @@ apply:
 **Linux:**
 
 ```bash
-kubectl apply -f k8s/developers/developer-role.yaml
+kubectl apply -f manifests/developers/developer-role.yaml
 ```
 
 **Windows:**
 
 ```ps1
-kubectl apply -f k8s/developers/developer-role.yaml
+kubectl apply -f manifests/developers/developer-role.yaml
 ```
 
 Bind the Role to the Developers group
 
-Create `k8s/developers/developer-binding.yaml`:
+Create `manifests/developers/developer-binding.yaml`:
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -243,18 +243,18 @@ apply:
 **Linux:**
 
 ```bash
-kubectl apply -f k8s/developers/developer-binding.yaml
+kubectl apply -f manifests/developers/developer-binding.yaml
 ```
 
 **Windows:**
 
 ```ps1
-kubectl apply -f k8s/developers/developer-binding.yaml
+kubectl apply -f manifests/developers/developer-binding.yaml
 ```
 
 Create a DevOps ClusterRole for wayne
 
-Create `k8s/devops/devops-role.yaml`:
+Create `manifests/devops/devops-role.yaml`:
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -291,18 +291,18 @@ apply:
 **Linux:**
 
 ```bash
-kubectl apply -f k8s/devops/devops-role.yaml
+kubectl apply -f manifests/devops/devops-role.yaml
 ```
 
 **Windows:**
 
 ```ps1
-kubectl apply -f k8s/devops/devops-role.yaml
+kubectl apply -f manifests/devops/devops-role.yaml
 ```
 
 Bind the DevOps ClusterRole to wayne (cluster-wide, limited to devops scope — not admin)
 
-Create `k8s/devops/devops-binding.yaml`:
+Create `manifests/devops/devops-binding.yaml`:
 
 ```yaml
 apiVersion: rbac.authorization.k8s.io/v1
@@ -324,13 +324,13 @@ apply:
 **Linux:**
 
 ```bash
-kubectl apply -f k8s/devops/devops-binding.yaml
+kubectl apply -f manifests/devops/devops-binding.yaml
 ```
 
 **Windows:**
 
 ```ps1
-kubectl apply -f k8s/devops/devops-binding.yaml
+kubectl apply -f manifests/devops/devops-binding.yaml
 ```
 
 Wayne's access is limited to the devops scope across all namespaces (development, staging, production):

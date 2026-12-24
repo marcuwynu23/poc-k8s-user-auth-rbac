@@ -100,7 +100,7 @@ openssl req -new -key openssl/developers/mark.key -out openssl/developers/mark.c
 openssl req -new -key openssl/developers/mark.key -out openssl/developers/mark.csr -subj "/CN=mark/O=developers"
 ```
 
-Create `openssl/developers/mark.ext`:
+Create `openssl/client.ext`:
 
 ```txt
 keyUsage=critical,digitalSignature,keyEncipherment
@@ -120,7 +120,7 @@ openssl x509 -req \
   -out openssl/developers/mark.crt \
   -days 90 \
   -sha256 \
-  -extfile openssl/developers/mark.ext
+  -extfile openssl/client.ext
 ```
 
 **Windows:**
@@ -134,7 +134,7 @@ openssl x509 -req `
   -out openssl/developers/mark.crt `
   -days 90 `
   -sha256 `
-  -extfile openssl/developers/mark.ext
+  -extfile openssl/client.ext
 ```
 
 Verify an issued certificate:
@@ -368,7 +368,7 @@ openssl req -new -key openssl/devops/wayne.key -out openssl/devops/wayne.csr -su
 openssl req -new -key openssl/devops/wayne.key -out openssl/devops/wayne.csr -subj "/CN=wayne/O=devops"
 ```
 
-Create `openssl/devops/wayne.ext`:
+Create `openssl/client.ext`:
 
 ```txt
 keyUsage=critical,digitalSignature,keyEncipherment
@@ -388,7 +388,7 @@ openssl x509 -req \
   -out openssl/devops/wayne.crt \
   -days 90 \
   -sha256 \
-  -extfile openssl/devops/wayne.ext
+  -extfile openssl/client.ext
 ```
 
 **Windows:**
@@ -402,7 +402,7 @@ openssl x509 -req `
   -out openssl/devops/wayne.crt `
   -days 90 `
   -sha256 `
-  -extfile openssl/devops/wayne.ext
+  -extfile openssl/client.ext
 ```
 
 Verify an issued certificate:

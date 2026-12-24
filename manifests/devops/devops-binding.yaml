@@ -3,9 +3,9 @@ kind: ClusterRoleBinding
 metadata:
   name: wayne-devops-binding
 subjects:
-  - kind: User
-    name: wayne
-    apiGroup: rbac.authorization.k8s.io
+- kind: User
+  name: wayne
+  apiGroup: rbac.authorization.k8s.io
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole

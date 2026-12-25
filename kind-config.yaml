@@ -1,0 +1,24 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: rbac-lab
+nodes:
+- role: control-plane
+  extraMounts:
+  - hostPath: ./openssl/my-ca.crt
+    containerPath: /etc/kubernetes/pki/my-ca.crt
+    readOnly: true
+  kubeadmConfigPatches:
+  - |
+    apiVersion: kubeadm.k8s.io/v1beta3
+    kind: ClusterConfiguration
+    metadata:
+      name: config
+    apiServer:
+      extraArgs:
+        "client-ca-file": "/etc/kubernetes/pki/my-ca.crt"
+      extraVolumes:
+      - name: custom-ca
+        hostPath: /etc/kubernetes/pki/my-ca.crt
+        mountPath: /etc/kubernetes/pki/my-ca.crt
+        readOnly: true
+        pathType: File
